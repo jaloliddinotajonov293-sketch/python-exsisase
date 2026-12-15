@@ -1,0 +1,47 @@
+def sonni_inglizchaga(n: int) -> str:
+    if n == 0:
+        return "Zero"
+
+    if n < 0:
+        return "Minus " + sonni_inglizchaga(-n)
+
+    birliklar = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"]
+    on_yigirma = ["Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen",
+                  "Sixteen", "Seventeen", "Eighteen", "Nineteen"]
+    onliklar = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"]
+    darajalar = ["", "Thousand", "Million", "Billion", "Trillion"]
+
+    def uch_xonali(num: int) -> str:
+        qismlar = []
+        if num >= 100:
+            qismlar.append(birliklar[num // 100] + " Hundred")
+            num %= 100
+        if 10 <= num <= 19:
+            qismlar.append(on_yigirma[num - 10])
+        else:
+            if num >= 20:
+                qismlar.append(onliklar[num // 10])
+                num %= 10
+            if num > 0:
+                qismlar.append(birliklar[num])
+        return " ".join(qismlar)
+
+    natija = []
+    daraja_index = 0
+
+    while n > 0:
+        qoldiq = n % 1000
+        if qoldiq != 0:
+            soz = uch_xonali(qoldiq)
+            if darajalar[daraja_index]:
+                soz += " " + darajalar[daraja_index]
+            natija.append(soz)
+        n //= 1000
+        daraja_index += 1
+
+    return " ".join(reversed(natija))
+
+
+# Foydalanuvchidan son kiritishni so'rash
+son = int(input("Istalgan son kiriting: "))
+print(sonni_inglizchaga(son))
